@@ -1,0 +1,12 @@
+# Offline / privacy settings for Streamlit.
+# Do not change these without telling the team on MS Teams.
+
+[server]
+# Only this computer can open the app (not other devices on the network).
+address = "localhost"
+# Maximum upload size in MB.
+maxUploadSize = 200
+
+[browser]
+# Streamlit sends anonymous usage statistics by default. Turn it off.
+gatherUsageStats = false

@@ -1,0 +1,6 @@
+# Offline Excel & CSV Analytics Panel - runtime dependencies
+# Versions are pinned so all 9 team members get the same environment.
+streamlit==1.69.0
+duckdb==2.0.1
+pandas==3.1.2
+openpyxl==3.1.5

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data safety (KVKK): never commit real data files.
+# Only synthetic files inside data/samples/ may be committed.
+*.xlsx
+*.xls
+*.csv
+!data/samples/*.xlsx
+!data/samples/*.csv
+
+# Exported reports
+exports/
