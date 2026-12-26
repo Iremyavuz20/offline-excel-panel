@@ -5,7 +5,7 @@ CCE401 course project (Phase 4 prototype). A local Streamlit + DuckDB panel that
 ## Quick start
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/Iremyavuz20/offline-excel-panel.git
 cd offline-excel-panel
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
