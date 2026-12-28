@@ -1,22 +1,26 @@
 # Weekly Sprint Reports
 
-Derleyen: Hevin Nisan Ateş (Project & Sprint Coordinator). Her workstream kendi bölümünü buraya ekler; Hevin haftalık olarak derleyip Final Team Report'a (Section B) işler.
+Derleyen: Hevin Nisan Ateş (Project & Sprint Coordinator). Her workstream kendi bölümünü buraya ekler (PR ile); Hevin haftalık olarak derleyip Final Team Report'a (Section B) işler.
 
-Her girdi şu soruları yanıtlar: ne yapıldı, ne denendi/nerede takılındı, hangi kararlar alındı, yeni öğrenme ihtiyacı ne.
+Her girdide şu 4 başlık **zorunlu** (hocanın istediği format budur):
+1. **What was learned** — ne öğrenildi
+2. **What was attempted and what failed** — ne denendi, ne başarısız oldu
+3. **Decisions made and the reasoning** — hangi kararlar, neden
+4. **Newly identified learning needs** — yeni fark edilen öğrenme ihtiyaçları
 
 ## Hafta 1 — Setup & Core Skeleton (27-28 Aralık 2026)
 
 ### Workstream B · UI & Integration — İrem Nur Yavuz (Software Architecture & Integration Lead)
 
-- **Ne yapıldı:** Proje iskeleti kuruldu (`analytics/` paketi + `analytics/ui/` alt paketi), `app.py` tüm modülleri (loader, db, anomaly, export, UI) birbirine bağlıyor. `requirements.txt` / `requirements-dev.txt`, `.gitignore`, `.streamlit/config.toml` hazırlandı. Git reposu başlatılıp GitHub'a push edildi, `main` dalı branch protection ile korumaya alındı (PR + 1 onay zorunlu, direkt push ve force-push kapalı). Ekip üyeleri repoya collaborator olarak davet edildi.
-- **Ne denendi / nerede takıldık:** `gh auth login` sırasında yerel `~/.config` klasörünün root kullanıcısına ait olması nedeniyle GitHub CLI giriş yapamadı; `chown` ile klasör sahipliği düzeltilerek çözüldü.
-- **Alınan kararlar:** Herkes kendi branch'inde çalışıp Pull Request ile `main`'e katkı verecek; fonksiyon isimleri ve parametreleri sabit tutulacak çünkü `app.py` ve testler onları doğrudan çağırıyor.
-- **Yeni öğrenme ihtiyacı:** Ekibin PR/review akışına (branch aç → push → PR → onay → merge) ilk kez geçmesi; herkesin bu akışa alışması gerekiyor.
+1. **What was learned:** GitHub CLI'nin oturum durumu login komutunun kendisinden değil, yerel `~/.config` klasörünün dosya izinlerinden etkileniyor. Branch protection kuralları admin için bypass edilebilir şekilde ayarlanabiliyor (`enforce_admins=false`), bu da entegrasyon lideri için acil düzeltmelerde esneklik sağlıyor.
+2. **What was attempted and what failed:** İlk `gh auth login` denemesi, `~/.config` klasörünün root kullanıcısına ait olması yüzünden `permission denied` hatasıyla başarısız oldu.
+3. **Decisions made and the reasoning:** (a) `chown` ile klasör sahipliği düzeltilip giriş tekrarlandı — kullanıcıya ait olmayan bir sistem klasörü engel olduğu için. (b) `main` dalına doğrudan push kapatıldı, PR + 1 onay zorunlu kılındı — GIT_REHBERI.md'de tarif edilen "branch → PR → review → merge" akışını teknik olarak da zorunlu kılmak için. (c) Fonksiyon isimleri/parametreleri sabit tutulacak — `app.py` ve testler onları doğrudan çağırdığı için.
+4. **Newly identified learning needs:** Ekibin PR/review akışına (branch aç → push → PR → onay → merge) ilk kez geçmesi; herkesin bu akışa alışması gerekiyor.
 
-### Workstream A · Data & Analytics
+### Workstream A · Data & Analytics — Ahmet Talha Akyol, Muhammed Fatih Erayman
 
-_(Ahmet Talha, Muhammed Fatih — eklenecek)_
+_(eklenecek — not: DuckDB'nin `read_xlsx()` fonksiyonunun offline ortamda internet extension indirmeye çalışıp başarısız olması ve bunun yerine pandas+openpyxl'e geçilmesi kararı, hem "what was attempted and what failed" hem "decisions made" başlıklarına birebir örnek. Bkz. `README.md` → "Offline and privacy rules" madde 1.)_
 
-### Workstream C · QA, KVKK & Delivery
+### Workstream C · QA, KVKK & Delivery — Fatmanur Durak, Muhammed Cavit Demirtaş, Hevin Nisan Ateş, Kerem Kopar
 
-_(Fatmanur, Muhammed Cavit, Hevin, Kerem — eklenecek)_
+_(eklenecek)_
