@@ -11,5 +11,13 @@ DUCKDB_THREADS = 2
 MAX_FILE_SIZE_MB = 200
 ALLOWED_EXTENSIONS = (".xlsx", ".csv")
 
+# CSV parsing fallbacks (UTF-8 with BOM first, then Windows Turkish encoding)
+CSV_ENCODINGS = ("utf-8-sig", "utf-8", "cp1254", "latin1")
+CSV_DELIMITERS = (",", ";", "\t", "|")
+
+# Schema validation thresholds
+NUMERIC_TEXT_MIN_RATIO = 0.5
+DATE_TEXT_MIN_RATIO = 0.5
+
 # Name of the table every module queries
 TABLE_NAME = "data"
